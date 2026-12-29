@@ -49,7 +49,7 @@ if [[ "$image_tag" == "e2e" ]]; then
   echo "BUILDING SKYWIRE VISOR"
 
   # TODO(ersonp): we should use the dockerimage for skywire-visor from dockerhub too
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/skywire-visor/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/skywire-visor.dockerfile \
     -t "$registry"/skywire-visor:"$image_tag" .
 
   echo ============ Base images ready ======================
@@ -61,21 +61,21 @@ if [[ "$image_tag" == "e2e" ]]; then
   fi
 
   echo "build dmsg discovery image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-discovery/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/dmsg-discovery.dockerfile \
     --build-arg build_opts="$go_buildopts" \
     --build-arg image_tag="$image_tag" \
     --build-arg base_image="skycoin/dmsg-discovery:$dockerhub_image_tag" \
     -t "$registry"/dmsg-discovery:"$image_tag" .
 
   echo "build dmsg server image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-server/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/dmsg-server.dockerfile \
     --build-arg base_image="skycoin/dmsg-server:$dockerhub_image_tag" \
     --build-arg build_opts="$go_buildopts" \
     --build-arg image_tag="$image_tag" \
     -t "$registry"/dmsg-server:"$image_tag" .
 
   echo "build service discovery image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/service-discovery/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/service-discovery.dockerfile \
     --build-arg base_image="$base_image" \
     --build-arg build_opts="$go_buildopts" \
     --build-arg image_tag="$image_tag" \
@@ -83,7 +83,7 @@ if [[ "$image_tag" == "e2e" ]]; then
     -t "$registry"/service-discovery:"$image_tag" .
   
   echo "building uptime tracker image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/uptime-tracker/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/uptime-tracker.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -106,28 +106,28 @@ if [[ "$image_tag" == "integration" ]]; then
   echo ====================================================
   echo "BUILDING SKYWIRE VISOR"
 
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/skywire-visor/DockerfileInt \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/skywire-visor-integration.dockerfile \
     -t "$registry"/skywire-visor:"$image_tag" .
 
   echo ============ Base images ready ======================
 
   echo "build dmsg discovery image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-discovery/DockerfileInt \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/dmsg-discovery-integration.dockerfile \
     -t "$registry"/dmsg-discovery:"$image_tag" .
 
   echo "build dmsg server image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-server/DockerfileInt \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/dmsg-server-integration.dockerfile \
     -t "$registry"/dmsg-server:"$image_tag" .
 
   echo "build service discovery image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/service-discovery/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/service-discovery.dockerfile \
     --build-arg base_image="$base_image" \
     --build-arg build_opts="$go_buildopts" \
     --build-arg image_tag="$image_tag" \
     -t "$registry"/service-discovery:"$image_tag" .
   
   echo "building uptime tracker image"
-  DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/uptime-tracker/Dockerfile \
+  DOCKER_BUILDKIT="$bldkit" docker build -f docker/uptime-tracker.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -137,7 +137,7 @@ if [[ "$image_tag" == "integration" ]]; then
 fi
 
 echo "Build transport discovery image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/transport-discovery/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/transport-discovery.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -145,7 +145,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/transport-discovery/Dock
   -t "$registry"/transport-discovery:"$image_tag" .
 
 echo "build route finder image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/route-finder/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/route-finder.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -153,7 +153,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/route-finder/Dockerfile 
   -t "$registry"/route-finder:"$image_tag" .
 
 echo "build setup node image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/setup-node/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/setup-node.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -161,7 +161,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/setup-node/Dockerfile \
   -t "$registry"/setup-node:"$image_tag" .
 
 echo "build address resolver image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/address-resolver/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/address-resolver.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -169,7 +169,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/address-resolver/Dockerf
   -t "$registry"/address-resolver:"$image_tag" .
 
 echo "build uptime tracker image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/uptime-tracker/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/uptime-tracker.dockerfile \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
   --build-arg base_image="$base_image" \
@@ -190,7 +190,7 @@ elif [[ "$image_tag" == "integration" ]]; then
   echo "REACT_APP_SKY_NODEVIZ_URL=${nv_e2e_url}" > ./pkg/node-visualizer/web/.env
 fi
 
-# DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/node-visualizer/Dockerfile \
+# DOCKER_BUILDKIT="$bldkit" docker build -f docker/node-visualizer.dockerfile \
 #   --build-arg base_image="$base_image" \
 #   --build-arg build_opts="$go_buildopts" \
 #   --build-arg image_tag="$image_tag" \
@@ -198,7 +198,7 @@ fi
 #   -t "$registry"/node-visualizer:"$image_tag" .
 
 echo "building network monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/network-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/network-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -206,7 +206,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/network-monitor/Dockerfi
   -t "$registry"/network-monitor:"$image_tag" .
 
 echo "building liveness checker image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/liveness-checker/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/liveness-checker.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -214,7 +214,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/liveness-checker/Dockerf
   -t "$registry"/liveness-checker:"$image_tag" .
 
 echo "building config bootstrapper image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/config-bootstrapper/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/config-bootstrapper.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -222,7 +222,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/config-bootstrapper/Dock
   -t "$registry"/config-bootstrapper:"$image_tag" .
 
 echo "building vpn monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/vpn-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/vpn-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -230,7 +230,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/vpn-monitor/Dockerfile \
   -t "$registry"/vpn-monitor:"$image_tag" .
 
 echo "building public visor monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/public-visor-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/public-visor-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -238,7 +238,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/public-visor-monitor/Doc
   -t "$registry"/public-visor-monitor:"$image_tag" .
 
 echo "building dmsg monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/dmsg-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -246,7 +246,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/dmsg-monitor/Dockerfile 
   -t "$registry"/dmsg-monitor:"$image_tag" .
 
 echo "building tpd monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/tpd-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/tpd-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -254,7 +254,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/tpd-monitor/Dockerfile \
   -t "$registry"/tpd-monitor:"$image_tag" .
 
 echo "building skysocks monitor image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/skysocks-monitor/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/skysocks-monitor.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
@@ -262,7 +262,7 @@ DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/skysocks-monitor/Dockerf
   -t "$registry"/skysocks-monitor:"$image_tag" .
 
 echo "building transport setup image"
-DOCKER_BUILDKIT="$bldkit" docker build -f docker/images/transport-setup/Dockerfile \
+DOCKER_BUILDKIT="$bldkit" docker build -f docker/transport-setup.dockerfile \
   --build-arg base_image="$base_image" \
   --build-arg build_opts="$go_buildopts" \
   --build-arg image_tag="$image_tag" \
